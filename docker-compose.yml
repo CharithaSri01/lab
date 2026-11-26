@@ -127,3 +127,73 @@ docker ps
 docker network ls
 docker volume ls
 access port - 8087
+
+
+Git commands:
+
+# 1. Configure Git
+git config --global user.name "Your Name"
+git config --global user.email "yourmail@gmail.com"
+# 2. Initialize repository
+git init
+# 3. Clone repository
+git clone https://github.com/username/repository.git
+# 4. Check status
+git status
+# 5. Add files
+git add .
+git add filename
+# 6. Commit changes
+git commit -m "Initial commit"
+# 7. Connect to GitHub
+git remote add origin https://github.com/username/repository.git
+# 8. Push to GitHub
+git push -u origin main
+# 9. Pull changes
+git pull origin main
+# 10. Fetch changes
+git fetch
+# 11. View commit history
+git log
+git log --oneline
+# 12. View file differences
+git diff
+# 13. Create a branch
+git branch branchname
+# 14. Switch branch
+git checkout branchname
+# 15. Create and switch branch
+git checkout -b branchname
+# 16. List branches
+git branch
+# 17. Merge branch
+git merge branchname
+# 18. Stash changes
+git stash
+# 19. Apply stashed changes
+git stash pop
+# 20. Revert commit
+git revert commit_id
+# 21. Reset commit
+git reset --soft HEAD~1
+# 22. Rename branch
+git branch -M main
+# 23. Check remote repository
+git remote -v
+# 24. Rebase
+git rebase branchname
+# 25. Abort rebase
+git rebase --abort
+# 26. Continue rebase after resolving conflicts
+git add .
+git rebase --continue
+# 27. Abort merge
+git merge --abort
+# 28. Check remote URL
+git remote -v
+# 29. Change remote URL
+git remote set-url origin https://github.com/username/repository.git
+# 30. Resolve merge conflict
+# Edit the conflicted file, then:
+git add .
+git commit -m "Resolved merge conflict"
