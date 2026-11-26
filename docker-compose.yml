@@ -1,0 +1,129 @@
+Kubernetes:
+minikube start --driver=docker
+minikube status
+minikube kubectl -- get nodes
+minikube kubectl -- create deployment mynginx --image=nginx
+minikube kubectl -- get deployments
+minikube kubectl -- get pods
+minikube kubectl -- describe pods
+minikube kubectl -- expose deployment mynginx --type=NodePort --port=80 --target-port=80
+minikube kubectl -- scale deployment mynginx --replicas=4
+minikube kubectl -- get service mynginx
+minikube kubectl -- port-forward svc/mynginx 8082:80
+open url in browser http://localhost:8082
+Stop port forwarding with Ctrl + C in PowerShell, then run
+minikube dashboard
+In another powershell run these
+minikube kubectl -- delete deployment mynginx
+minikube kubectl -- delete service mynginx
+minikube stop
+
+
+Nagios:
+docker –version
+docker pull jasonrivers/nagios:latest
+docker run --name nagiosdemo -p 8888:80 jasonrivers/nagios:latest
+open the url in browser http://localhost:8888
+Explore the Nagios dashboard
+1.	Hosts
+2.	Services
+3.	Alerts/Problems
+Open hosts in that localhost and explore
+docker stop nagiosdemo
+docker rm nagiosdemo
+
+
+AWS:
+aws academy - student login - modules - launch aws - start lab - dot - so on
+sudo apt update
+sudo apt install -y git maven docker.io
+sudo systemctl start docker
+git clone https://github.com/YOUR_USER_NAME/YOUR_REPO_NAME.git
+cd Your_repo_name
+mvn clean package
+sudo docker build -t library-app .
+sudo docker run -d --name app-demo -p 6060:8080 library-app
+
+
+Docker-Single:
+in vs code open java project
+mvn clean package
+dir target
+target/
+   classes/
+   myapp-1.0-SNAPSHOT.jar - file name
+
+Dockerfile
+
+FROM eclipse-temurin:21-jre
+
+WORKDIR /app
+
+COPY target/myapp-1.0-SNAPSHOT.jar app.jar
+
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "app.jar"]
+
+docker pull eclipse-temurin:21-jre
+docker images
+docker build -t java-app .
+docker images
+docker run -d -p 8080:8080 --name java-container java-app
+docker ps
+access port
+docker logs java-container
+docker run --name java-container java-app
+
+docker tag java-app username/java-app:latest
+docker tag java-app yash123/java-app:latest
+docker push nadakuditi/java-app:latest
+
+
+Docker-Multi:
+docker-compose.yml file
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-container
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wpuser
+      MYSQL_PASSWORD: wp123
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - wordpress-net
+
+  wordpress:
+    image: wordpress:latest
+    container_name: wordpress-container
+    restart: always
+    depends_on:
+      - mysql
+    ports:
+      - "8087:80"
+    environment:
+      WORDPRESS_DB_HOST: mysql:3306
+      WORDPRESS_DB_USER: wpuser
+      WORDPRESS_DB_PASSWORD: wp123
+      WORDPRESS_DB_NAME: wordpress
+    networks:
+      - wordpress-net
+
+volumes:
+  mysql-data:
+
+networks:
+  wordpress-net:
+    driver: bridge
+
+docker pull mysql:8.0
+docker pull wordpress:latest
+docker compose up -d
+docker ps
+docker network ls
+docker volume ls
+access port - 8087
